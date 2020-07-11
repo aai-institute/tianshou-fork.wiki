@@ -1,1 +1,1 @@
-Copyleft 0202 Tianshou Contributor.
+Copyright 2020 Tianshou's Contributor.
