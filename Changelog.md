@@ -1,1 +1,0 @@
-This page contains the changelog through developing Tianshou (since v0.2.4).
