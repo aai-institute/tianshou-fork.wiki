@@ -382,3 +382,31 @@ Here are the most relevant representations:
   * The `ExperimentBuilder` implementations make use of mixins to add common
     functionality. As mentioned above, the main task in an algorithm-specific
     specialization is to create the `AgentFactory`.
+
+### Supporting a New Algorithm
+
+In order to support a new algorithm in the high-level API, follow these steps:
+
+ 1. Create the algorithm-specific parameter representation (specialization of 
+    class `Params`).
+
+    * Try to reuse existing mixins, factorising as much as is reasonable.
+    * If the algorithm uses a new type of complex parameter, for which 
+      no representation yet exists, create new factory-style classes,
+      which can be easily persisted.
+    * Take care to apply all the necessary parameter transformations in order
+      to produce the representations that can ultimately be passed to 
+      the low-level policy instance.
+
+ 2. Implement the algorithm-specific agent factory (specialization of 
+    `AgentFactory`).
+
+    Inherit from an appropriate base class for algorithms with similar
+    properties to minimize the implementation effort.
+    In many cases, the implementation will be just a few lines.
+
+ 3. Implement the algorithm-specific experiment builder (specialization of
+    `ExperimentBuilder`).
+
+    Make use of the right mixins to provide the required configuration
+    methods.
